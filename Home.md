@@ -132,14 +132,14 @@ systemctl enable mysqld
 
 ## mysql DB追加
 ### rootパスワード設定
-UPDATE mysql.user SET Password=PASSWORD('test') WHERE User='root';  
-FLUSH PRIVILEGES;  
-systemctl restart mysqld  
+`UPDATE mysql.user SET Password=PASSWORD('test') WHERE User='root';  `
+`FLUSH PRIVILEGES;  `
+`systemctl restart mysqld  `
 
 ### ユーザー追加
-create user 'eccube'@'%' identified by 'test';  
-grant all on *.* to 'eccube'@'%' identified by 'test';
+`create user 'eccube'@'%' identified by 'test';  `
+`grant all on *.* to 'eccube'@'%' identified by 'test';`
 
 ### DB作成
-CREATE DATABASE `eccube`
+`CREATE DATABASE `eccube``
 
