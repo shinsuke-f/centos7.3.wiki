@@ -54,9 +54,8 @@ mysqld --version
 yum install -y --enablerepo=remi,remi-php56 php php-devel php-pear php-mbstring php-xml php-mcrypt php-gd php-pecl-xdebug php-opcache php-pecl-apcu php-fpm php-phpunit-PHPUnit php-mysqlnd
 
 ### インストール確認
-rpm -qa | grep php
-
-php --version
+rpm -qa | grep php  
+php --version  
 
 # php.iniを編集
 cp /etc/php.ini /etc/php.ini.bk
