@@ -144,7 +144,7 @@ ldconfig -p | grep ssl
 curl -sS https://getcomposer.org/installer | php
 
 ## パスが通っている場所にリネームする
-mv composer.phar /usr/local/bin/composer
+mv composer.phar /var/www/eccube
 
 # host設定
 
