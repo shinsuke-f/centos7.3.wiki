@@ -136,7 +136,8 @@ mysql -u root -p
 password なし  
 `UPDATE mysql.user SET Password=PASSWORD('test') WHERE User='root';  `  
 `FLUSH PRIVILEGES;  `  
-`systemctl restart mysqld  `  
+`exit  ` 
+systemctl restart mysqld    
 
 ### ユーザー追加
 `create user 'eccube'@'%' identified by 'test';  `  
