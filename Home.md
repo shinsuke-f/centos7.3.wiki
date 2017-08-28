@@ -8,6 +8,9 @@ http://qiita.com/knife0125/items/a2c0ede8097f9a7695cd
 ### OPENSSLインストール
 http://qiita.com/shadowhat/items/68fd55b532c04b13acf5
 
+## yumアップデート
+yum update
+
 ## EPELリポジトリ
 yum install epel-release
 
