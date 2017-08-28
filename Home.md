@@ -156,8 +156,8 @@ openssl x509 -in eccube.csr -out eccube.crt -req -signkey eccube.key -days 3650
 vi /etc/httpd/conf.d/vhost.conf   
 `<VirtualHost *:443>`  
     `SSLEngine on`  
-    `SSLCertificateFile /etc/httpd/conf/eccube.crt`  
-    `SSLCertificateKeyFile /etc/httpd/conf/eccube.key`  
+    `SSLCertificateFile /etc/httpd/conf/ssl/eccube.crt`  
+    `SSLCertificateKeyFile /etc/httpd/conf/ssl/eccube.key`  
     `DocumentRoot /var/www/eccube/html`  
     `ServerName eccube.local`  
 `</VirtualHost>`  
