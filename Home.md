@@ -134,7 +134,7 @@ systemctl enable mysql.service
 ### rootパスワード設定
 UPDATE mysql.user SET Password=PASSWORD('test') WHERE User='root';  
 FLUSH PRIVILEGES;  
-mysql.server restart  
+systemctl restart mysql  
 
 ### ユーザー追加
 create user 'eccube'@'%' identified by 'test';  
