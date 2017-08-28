@@ -58,13 +58,21 @@ ldconfig
 ldconfig -p | grep ssl
 
 > libssl3.so (libc6,x86-64) => /lib64/libssl3.so`
+
 > libssl.so.10 (libc6,x86-64) => /lib64/libssl.so.10`
+
 > libssl.so.6 (libc6,x86-64) => /lib64/libssl.so.6`
+
 > libssl.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libssl.so.1.0.0  #<-これがあればOK`
+
 > libssl.so (libc6,x86-64) => /usr/local/ssl/lib/libssl.so`
+
 > libssl.so (libc6,x86-64) => /lib64/libssl.so`
+
 > libevent_openssl-2.0.so.5 (libc6,x86-64) => /lib64/libevent_openssl-2.0.so.5`
+
 > libcrypto.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so.1.0.0`
+
 > libcrypto.so (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so`
 
 ### バージョン確認
@@ -82,11 +90,17 @@ vi /etc/php.ini
 `date.timezone = "Asia/Tokyo"`
 
 `mbstring.language = Japanese`
+
 `mbstring.internal_encoding = UTF-8`
+
 `mbstring.http_input = UTF-8`
+
 `mbstring.http_output = pass`
+
 `mbstring.encoding_translation = On`
+
 `mbstring.detect_order = auto`
+
 `mbstring.substitute_charset = none`
 
 # Composerをインストール
@@ -101,11 +115,16 @@ mv composer.phar /usr/local/bin/composer
 vi /etc/httpd/conf.d/vhost.conf
 
 `# Listen for virtual host requests on all IP addresses`
+
 `NameVirtualHost *:80`
 
 `<VirtualHost *:80>`
+
 `DocumentRoot /var/www/eccube/html`
+
 `ServerName eccube.local`
+
 `# Other directives here`
+
 `</VirtualHost>`
 
