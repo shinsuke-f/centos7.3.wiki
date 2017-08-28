@@ -169,11 +169,15 @@ vi /etc/httpd/conf.d/vhost.conf
 systemctl restart httpd  
 
 ## 静的ファイルのキャッシュを保持しないようにする(vagrant)
+### vhostに書き込む
+vi /etc/httpd/conf.d/vhost.conf  
 `<Directory /var/www/eccube/html/>`  
     `EnableMMAP Off`  
     `EnableSendfile Off`  
 `</Directory>`  
 
+### apache再起動
+systemctl restart httpd  
 
 
 
