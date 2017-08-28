@@ -144,6 +144,7 @@ systemctl enable mysqld
 `CREATE DATABASE 'eccube';`  
 
 ## 自己証明書作成
+### 作成
 cd /etc/httpd/conf  
 mkdir ssl  
 cd ssl  
@@ -151,10 +152,18 @@ openssl genrsa -out eccube.key 2048
 openssl req -new -key eccube.key -out eccube.csr  
 openssl x509 -in eccube.csr -out eccube.crt -req -signkey eccube.key -days 3650  
 
-vi /etc/httpd/conf.d/ssl.conf  
-`SSLCertificateFile /etc/httpd/conf/ssl/eccube.crt`  
-`SSLCertificateKeyFile /etc/httpd/conf/ssl/eccube.key`  
+### vhost.confに反映
+vi /etc/httpd/conf.d/vhost.conf   
+`<VirtualHost *:443>`  
+    `SSLEngine on`  
+    `SSLCertificateFile /etc/httpd/conf/eccube.crt`  
+    `SSLCertificateKeyFile /etc/httpd/conf/eccube.key`  
+    `DocumentRoot /var/www/eccube/html`  
+    `ServerName eccube.local`  
+`</VirtualHost>`  
 
+### apache再起動
+systemctl restart httpd  
 
 
 
