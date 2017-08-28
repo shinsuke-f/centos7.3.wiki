@@ -46,7 +46,9 @@ make install
 vi /etc/ld.so.conf
 
 以下に追加
+
 `/usr/local/ssl/lib  #←これを追加`
+
 `include ld.so.conf.d/*.conf`
 
 ### 反映コマンド
