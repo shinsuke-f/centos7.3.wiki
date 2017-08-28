@@ -164,3 +164,20 @@ vi /etc/httpd/conf.d/vhost.conf
 
 `</VirtualHost>`
 
+## mysql起動 / 自動起動設定
+systemctl start mysql  
+systemctl enable mysql.service  
+
+## mysql DB追加
+### rootパスワード設定
+UPDATE mysql.user SET Password=PASSWORD('test') WHERE User='root';  
+FLUSH PRIVILEGES;  
+mysql.server restart  
+
+### ユーザー追加
+create user 'eccube'@'%' identified by 'test';  
+grant all on *.* to 'eccube'@'%' identified by 'test';
+
+### DB作成
+CREATE DATABASE `eccube`
+
