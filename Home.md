@@ -29,11 +29,17 @@ yum -y install mod_ssl
 ## opensslインストール
 ### インストール
 cd /usr/local/src
+
 wget https://www.openssl.org/source/openssl-1.0.2l.tar.gz
+
 tar xvzf openssl-1.0.2l.tar.gz
+
 cd openssl-1.0.2l
+
 ./config -fPIC shared
+
 make
+
 make install
 
 ### ライブラリ参照追加設定
