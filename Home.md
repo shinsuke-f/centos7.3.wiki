@@ -10,6 +10,7 @@ https://weblabo.oscasierra.net/installing-mysql56-centos7-yum/
 http://qiita.com/shadowhat/items/68fd55b532c04b13acf5
 ### メールサーバー構築手順（Postfix / Dovecot）
 https://genchan.net/it/server/1566/
+http://qiita.com/tachitechi/items/895bf9c63356ee0751b5
 
 ## yumアップデート
 yum update
@@ -209,6 +210,10 @@ vi /etc/postfix/main.cf
 
 `#追加設定（受信メールサイズ制限）`  
 `message_size_limit = 10485760  #追加（受信メールサイズを10MB=10*1024*1024に制限）`  
+
+### SMTP-Auth設定  
+systemctl start saslauthd #saslauthdを起動  
+systemctl enable saslauthd #saslauthdを自動起動する設定   
 
 
 
