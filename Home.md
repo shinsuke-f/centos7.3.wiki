@@ -144,5 +144,12 @@ systemctl enable mysqld
 `CREATE DATABASE 'eccube';`  
 
 ## 自己証明書作成
+cd /etc/httpd/conf  
+openssl genrsa -out eccube.key 2048   
+openssl req -new -key eccbue.key -out eccube.csr  
+openssl x509 -in eccbue.csr -out eccbue.crt -req -signkey eccbue.key -days 365
+
+
+
 
 
