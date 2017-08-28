@@ -44,9 +44,10 @@ make install
 
 ### ライブラリ参照追加設定
 vi /etc/ld.so.conf
+
 以下に追加
-/usr/local/ssl/lib  #←これを追加
-include ld.so.conf.d/*.conf
+`/usr/local/ssl/lib  #←これを追加`
+`include ld.so.conf.d/*.conf`
 
 ### 反映コマンド
 ldconfig
