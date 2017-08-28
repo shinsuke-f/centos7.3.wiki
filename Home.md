@@ -77,14 +77,17 @@ ldconfig -p | grep ssl
 
 ### バージョン確認
 /usr/local/ssl/bin/openssl version
+
 `OpenSSL 1.0.2l  25 May 2017`
 
 ### インストール確認
 rpm -qa | grep php
+
 php --version
 
 # php.iniを編集
 cp /etc/php.ini /etc/php.ini.bk
+
 vi /etc/php.ini
 
 `date.timezone = "Asia/Tokyo"`
