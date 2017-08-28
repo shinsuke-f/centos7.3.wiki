@@ -6,9 +6,10 @@ http://qiita.com/ozawan/items/caf6e7ddec7c6b31f01e
 ### MYSQL インストール
 http://qiita.com/knife0125/items/a2c0ede8097f9a7695cd
 https://weblabo.oscasierra.net/installing-mysql56-centos7-yum/
-
 ### OPENSSLインストール
 http://qiita.com/shadowhat/items/68fd55b532c04b13acf5
+### メールサーバー構築手順（Postfix / Dovecot）
+https://genchan.net/it/server/1566/
 
 ## yumアップデート
 yum update
@@ -179,7 +180,12 @@ vi /etc/httpd/conf.d/vhost.conf
 `</Directory>`  
 
 ### apache再起動
-systemctl restart httpd  
+systemctl restart httpd 
+
+## メールサーバー構築手順
+
+### Postfixインストール(送信用)
+yum -y install postfix
 
 
 
