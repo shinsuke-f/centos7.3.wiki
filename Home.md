@@ -137,9 +137,9 @@ systemctl enable mysqld
 `systemctl restart mysqld  `
 
 ### ユーザー追加
-`create user 'eccube'@'%' identified by 'test';  `
-`grant all on *.* to 'eccube'@'%' identified by 'test';`
+`create user 'eccube'@'%' identified by 'test';  `  
+`grant all on *.* to 'eccube'@'%' identified by 'test';`  
 
 ### DB作成
-`CREATE DATABASE `eccube``
+`CREATE DATABASE `eccube``  
 
