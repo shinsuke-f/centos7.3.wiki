@@ -1,0 +1,99 @@
+# CENTOS7.3 環境構築
+
+## 参考サイト
+### PHP インストール
+http://qiita.com/ozawan/items/caf6e7ddec7c6b31f01e
+### MYSQL インストール
+http://qiita.com/knife0125/items/a2c0ede8097f9a7695cd
+### OPENSSLインストール
+http://qiita.com/shadowhat/items/68fd55b532c04b13acf5
+
+## EPELリポジトリ
+yum install epel-release
+
+## Remiリポジトリ
+rpm -Uvh http://rpms.famillecollet.com/enterprise/remi-release-7.rpm
+
+## mysql インストール
+yum install -y mysql mysql-server mysql-devel 
+
+## PHP5.6をインストール
+yum install -y --enablerepo=remi,remi-php56 php php-devel php-pear php-mbstring php-xml php-mcrypt php-gd php-pecl-xdebug php-opcache php-pecl-apcu php-fpm php-phpunit-PHPUnit php-mysqlnd
+
+## mod_ssl をインストール
+yum -y install mod_ssl
+
+## opensslインストール
+### インストール
+cd /usr/local/src
+wget https://www.openssl.org/source/openssl-1.0.2l.tar.gz
+tar xvzf openssl-1.0.2l.tar.gz
+cd openssl-1.0.2l
+./config -fPIC shared
+make
+make install
+
+### ライブラリ参照追加設定
+vi /etc/ld.so.conf
+以下に追加
+/usr/local/ssl/lib  #←これを追加
+include ld.so.conf.d/*.conf
+
+### 反映コマンド
+ldconfig
+
+### 反映確認
+ldconfig -p | grep ssl
+
+`libssl3.so (libc6,x86-64) => /lib64/libssl3.so`
+`libssl.so.10 (libc6,x86-64) => /lib64/libssl.so.10`
+`libssl.so.6 (libc6,x86-64) => /lib64/libssl.so.6`
+`libssl.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libssl.so.1.0.0  #<-これがあればOK`
+`libssl.so (libc6,x86-64) => /usr/local/ssl/lib/libssl.so`
+`libssl.so (libc6,x86-64) => /lib64/libssl.so`
+`libevent_openssl-2.0.so.5 (libc6,x86-64) => /lib64/libevent_openssl-2.0.so.5`
+`libcrypto.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so.1.0.0`
+`libcrypto.so (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so`
+
+### バージョン確認
+/usr/local/ssl/bin/openssl version
+`OpenSSL 1.0.2l  25 May 2017`
+
+### インストール確認
+rpm -qa | grep php
+php --version
+
+# php.iniを編集
+cp /etc/php.ini /etc/php.ini.bk
+vi /etc/php.ini
+
+`date.timezone = "Asia/Tokyo"`
+
+`mbstring.language = Japanese`
+`mbstring.internal_encoding = UTF-8`
+`mbstring.http_input = UTF-8`
+`mbstring.http_output = pass`
+`mbstring.encoding_translation = On`
+`mbstring.detect_order = auto`
+`mbstring.substitute_charset = none`
+
+# Composerをインストール
+ダウンロード
+curl -sS https://getcomposer.org/installer | php
+
+パスが通っている場所にリネームする
+mv composer.phar /usr/local/bin/composer
+
+# host設定
+
+vi /etc/httpd/conf.d/vhost.conf
+
+`# Listen for virtual host requests on all IP addresses`
+`NameVirtualHost *:80`
+
+`<VirtualHost *:80>`
+`DocumentRoot /var/www/eccube/html`
+`ServerName eccube.local`
+`# Other directives here`
+`</VirtualHost>`
+
