@@ -185,7 +185,30 @@ systemctl restart httpd
 ## メールサーバー構築手順
 
 ### Postfixインストール(送信用)
-yum -y install postfix
+yum -y install postfix  
+
+### Postfix設定
+vi /etc/postfix/main.cf
+
+`myhostname = mail.eccube.local #追加（FQDN名を設定）`  
+`mydomain = bobo.com  #追加（自ドメイン名を設定）`  
+`myorigin = $mydomain  #追加（ローカルのメール送信元メールアドレス@以降にドメイン名付与）`  
+`inet_interfaces = all  #　変更（外部からのメール受信を許可）`  
+`mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain #変更（自ドメイン宛メールを受信できるようにする）`  
+`home_mailbox = Maildir/  #追加（メールボックス形式をMaildir形式にする）`  
+`smtpd_banner = $myhostname ESMTP unknown #追加（メールサーバソフト名の隠蔽）`  
+
+以下を最終行へ追加  
+`#追加設定（SMTP-Auth設定）`  
+`smtpd_sasl_auth_enable = yes`  
+`smtpd_sasl_local_domain = $myhostname`  
+`smtpd_recipient_restrictions =`  
+`    permit_mynetworks`  
+`    permit_sasl_authenticated`  
+`    reject_unauth_destination`   
+
+`#追加設定（受信メールサイズ制限）`  
+`message_size_limit = 10485760  #追加（受信メールサイズを10MB=10*1024*1024に制限）`  
 
 
 
