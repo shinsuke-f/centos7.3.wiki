@@ -23,6 +23,32 @@ yum install -y mysql mysql-server mysql-devel
 ## PHP5.6をインストール
 yum install -y --enablerepo=remi,remi-php56 php php-devel php-pear php-mbstring php-xml php-mcrypt php-gd php-pecl-xdebug php-opcache php-pecl-apcu php-fpm php-phpunit-PHPUnit php-mysqlnd
 
+### インストール確認
+rpm -qa | grep php
+
+php --version
+
+# php.iniを編集
+cp /etc/php.ini /etc/php.ini.bk
+
+vi /etc/php.ini
+
+`date.timezone = "Asia/Tokyo"`
+
+`mbstring.language = Japanese`
+
+`mbstring.internal_encoding = UTF-8`
+
+`mbstring.http_input = UTF-8`
+
+`mbstring.http_output = pass`
+
+`mbstring.encoding_translation = On`
+
+`mbstring.detect_order = auto`
+
+`mbstring.substitute_charset = none`
+
 ## mod_ssl をインストール
 yum -y install mod_ssl
 
@@ -79,32 +105,6 @@ ldconfig -p | grep ssl
 /usr/local/ssl/bin/openssl version
 
 `OpenSSL 1.0.2l  25 May 2017`
-
-### インストール確認
-rpm -qa | grep php
-
-php --version
-
-# php.iniを編集
-cp /etc/php.ini /etc/php.ini.bk
-
-vi /etc/php.ini
-
-`date.timezone = "Asia/Tokyo"`
-
-`mbstring.language = Japanese`
-
-`mbstring.internal_encoding = UTF-8`
-
-`mbstring.http_input = UTF-8`
-
-`mbstring.http_output = pass`
-
-`mbstring.encoding_translation = On`
-
-`mbstring.detect_order = auto`
-
-`mbstring.substitute_charset = none`
 
 # Composerをインストール
 ダウンロード
