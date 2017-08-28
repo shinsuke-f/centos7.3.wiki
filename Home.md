@@ -107,10 +107,10 @@ ldconfig -p | grep ssl
 `OpenSSL 1.0.2l  25 May 2017`
 
 # Composerをインストール
-ダウンロード
+## ダウンロード
 curl -sS https://getcomposer.org/installer | php
 
-パスが通っている場所にリネームする
+## パスが通っている場所にリネームする
 mv composer.phar /usr/local/bin/composer
 
 # host設定
