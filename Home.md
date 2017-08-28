@@ -124,7 +124,7 @@ vi /etc/httpd/conf.d/vhost.conf
 
 ## apache起動
 systemctl start httpd  
-systemctl enable httpd.service  
+systemctl enable httpd
 
 ## mysql起動 / 自動起動設定
 systemctl start mysqld  
