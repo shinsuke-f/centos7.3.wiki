@@ -145,9 +145,16 @@ systemctl enable mysqld
 
 ## 自己証明書作成
 cd /etc/httpd/conf  
+mkdir ssl  
+cd ssl  
 openssl genrsa -out eccube.key 2048   
 openssl req -new -key eccbue.key -out eccube.csr  
-openssl x509 -in eccbue.csr -out eccbue.crt -req -signkey eccbue.key -days 365
+openssl x509 -in eccbue.csr -out eccbue.crt -req -signkey eccbue.key -days 365  
+
+vi /etc/httpd/conf.d/ssl.conf  
+SSLCertificateFile /etc/httpd/conf/ssl/eccube.crt  
+SSLCertificateKeyFile /etc/httpd/conf/ssl/eccube.key  
+
 
 
 
