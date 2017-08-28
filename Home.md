@@ -152,8 +152,8 @@ openssl req -new -key eccbue.key -out eccube.csr
 openssl x509 -in eccbue.csr -out eccbue.crt -req -signkey eccbue.key -days 365  
 
 vi /etc/httpd/conf.d/ssl.conf  
-SSLCertificateFile /etc/httpd/conf/ssl/eccube.crt  
-SSLCertificateKeyFile /etc/httpd/conf/ssl/eccube.key  
+`SSLCertificateFile /etc/httpd/conf/ssl/eccube.crt  `
+`SSLCertificateKeyFile /etc/httpd/conf/ssl/eccube.key  `
 
 
 
