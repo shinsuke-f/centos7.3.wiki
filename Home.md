@@ -149,7 +149,7 @@ mkdir ssl
 cd ssl  
 openssl genrsa -out eccube.key 2048   
 openssl req -new -key eccube.key -out eccube.csr  
-openssl x509 -in eccube.csr -out eccube.crt -req -signkey eccube.key -days 365  
+openssl x509 -in eccube.csr -out eccube.crt -req -signkey eccube.key -days 3650  
 
 vi /etc/httpd/conf.d/ssl.conf  
 `SSLCertificateFile /etc/httpd/conf/ssl/eccube.crt`  
