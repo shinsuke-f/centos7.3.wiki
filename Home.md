@@ -112,7 +112,7 @@ curl -sS https://getcomposer.org/installer | php
 ## パスが通っている場所にリネームする
 mv composer.phar /var/www/eccube
 
-# host設定
+## host設定
 vi /etc/httpd/conf.d/vhost.conf  
 `# Listen for virtual host requests on all IP addresses`  
 `NameVirtualHost *:80`  
@@ -121,6 +121,10 @@ vi /etc/httpd/conf.d/vhost.conf
 `ServerName eccube.local`  
 `# Other directives here`  
 `</VirtualHost>`
+
+## apache起動
+systemctl start httpd
+systemctl enable httpd.service
 
 ## mysql起動 / 自動起動設定
 systemctl start mysql  
