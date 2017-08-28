@@ -141,5 +141,5 @@ systemctl enable mysqld
 `grant all on *.* to 'eccube'@'%' identified by 'test';`  
 
 ### DB作成
-`CREATE DATABASE 'eccube'`  
+`CREATE DATABASE 'eccube';`  
 
