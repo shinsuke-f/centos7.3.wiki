@@ -127,14 +127,14 @@ systemctl start httpd
 systemctl enable httpd.service  
 
 ## mysql起動 / 自動起動設定
-systemctl start mysql  
-systemctl enable mysql.service  
+systemctl start mysqld  
+systemctl enable mysqld
 
 ## mysql DB追加
 ### rootパスワード設定
 UPDATE mysql.user SET Password=PASSWORD('test') WHERE User='root';  
 FLUSH PRIVILEGES;  
-systemctl restart mysql  
+systemctl restart mysqld  
 
 ### ユーザー追加
 create user 'eccube'@'%' identified by 'test';  
