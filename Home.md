@@ -20,22 +20,17 @@ yum install epel-release
 rpm -Uvh http://rpms.famillecollet.com/enterprise/remi-release-7.rpm
 
 ## mysql インストール
-### mariaDB削除
-
-yum remove mariadb-libs
-
-rm -rf /var/lib/mysql/
+### mariaDB削除  
+yum remove mariadb-libs  
+rm -rf /var/lib/mysql/  
 
 ### MYSQLをyumリポジトリに追加
-
 yum localinstall http://dev.mysql.com/get/mysql57-community-release-el6-7.noarch.rpm
 
 ### リポジトリに追加したことを確認
-
 yum repolist all 
 
 ### MYSQL 5.7とMYSQL5.6の有効/無効は反転させる
-
 yum -y install yum-utils  
 yum-config-manager --disable mysql57-community  
 yum-config-manager --enable mysql56-community  
@@ -48,7 +43,6 @@ yum -y install mysql-community-server
 
 ### インストール完了!! バージョンを確認
 mysqld --version
-
 
 ## PHP5.6をインストール
 yum install -y --enablerepo=remi,remi-php56 php php-devel php-pear php-mbstring php-xml php-mcrypt php-gd php-pecl-xdebug php-opcache php-pecl-apcu php-fpm php-phpunit-PHPUnit php-mysqlnd
