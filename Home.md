@@ -5,6 +5,9 @@
 http://qiita.com/ozawan/items/caf6e7ddec7c6b31f01e
 ### MYSQL インストール
 http://qiita.com/knife0125/items/a2c0ede8097f9a7695cd
+
+https://weblabo.oscasierra.net/installing-mysql56-centos7-yum/
+
 ### OPENSSLインストール
 http://qiita.com/shadowhat/items/68fd55b532c04b13acf5
 
