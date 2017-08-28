@@ -57,23 +57,23 @@ ldconfig
 ### 反映確認
 ldconfig -p | grep ssl
 
-> libssl3.so (libc6,x86-64) => /lib64/libssl3.so`
+`libssl3.so (libc6,x86-64) => /lib64/libssl3.so`
 
-> libssl.so.10 (libc6,x86-64) => /lib64/libssl.so.10`
+`libssl.so.10 (libc6,x86-64) => /lib64/libssl.so.10`
 
-> libssl.so.6 (libc6,x86-64) => /lib64/libssl.so.6`
+`libssl.so.6 (libc6,x86-64) => /lib64/libssl.so.6`
 
-> libssl.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libssl.so.1.0.0  #<-これがあればOK`
+`libssl.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libssl.so.1.0.0  #<-これがあればOK`
 
-> libssl.so (libc6,x86-64) => /usr/local/ssl/lib/libssl.so`
+`libssl.so (libc6,x86-64) => /usr/local/ssl/lib/libssl.so`
 
-> libssl.so (libc6,x86-64) => /lib64/libssl.so`
+`libssl.so (libc6,x86-64) => /lib64/libssl.so`
 
-> libevent_openssl-2.0.so.5 (libc6,x86-64) => /lib64/libevent_openssl-2.0.so.5`
+`libevent_openssl-2.0.so.5 (libc6,x86-64) => /lib64/libevent_openssl-2.0.so.5`
 
-> libcrypto.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so.1.0.0`
+`libcrypto.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so.1.0.0`
 
-> libcrypto.so (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so`
+`libcrypto.so (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so`
 
 ### バージョン確認
 /usr/local/ssl/bin/openssl version
