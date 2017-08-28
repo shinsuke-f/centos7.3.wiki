@@ -5,7 +5,6 @@
 http://qiita.com/ozawan/items/caf6e7ddec7c6b31f01e
 ### MYSQL インストール
 http://qiita.com/knife0125/items/a2c0ede8097f9a7695cd
-
 https://weblabo.oscasierra.net/installing-mysql56-centos7-yum/
 
 ### OPENSSLインストール
@@ -37,11 +36,9 @@ yum repolist all
 
 ### MYSQL 5.7とMYSQL5.6の有効/無効は反転させる
 
-yum -y install yum-utils
-
-yum-config-manager --disable mysql57-community
-
-yum-config-manager --enable mysql56-community
+yum -y install yum-utils  
+yum-config-manager --disable mysql57-community  
+yum-config-manager --enable mysql56-community  
 
 ### 利用できる MySQL Community Server の確認
 yum info mysql-community-server
@@ -66,49 +63,34 @@ cp /etc/php.ini /etc/php.ini.bk
 
 vi /etc/php.ini
 
-`date.timezone = "Asia/Tokyo"`
-
-`mbstring.language = Japanese`
-
-`mbstring.internal_encoding = UTF-8`
-
-`mbstring.http_input = UTF-8`
-
-`mbstring.http_output = pass`
-
-`mbstring.encoding_translation = On`
-
-`mbstring.detect_order = auto`
-
-`mbstring.substitute_charset = none`
+`date.timezone = "Asia/Tokyo"`  
+`mbstring.language = Japanese`  
+`mbstring.internal_encoding = UTF-8`  
+`mbstring.http_input = UTF-8`  
+`mbstring.http_output = pass`  
+`mbstring.encoding_translation = On`  
+`mbstring.detect_order = auto`  
+`mbstring.substitute_charset = none` 
 
 ## mod_ssl をインストール
 yum -y install mod_ssl
 
 ## opensslインストール
 ### インストール
-cd /usr/local/src
-
-wget https://www.openssl.org/source/openssl-1.0.2l.tar.gz
-
-tar xvzf openssl-1.0.2l.tar.gz
-
-cd openssl-1.0.2l
-
-./config -fPIC shared
-
-make
-
-make install
+cd /usr/local/src  
+wget https://www.openssl.org/source/openssl-1.0.2l.tar.gz  
+tar xvzf openssl-1.0.2l.tar.gz  
+cd openssl-1.0.2l  
+./config -fPIC shared  
+make  
+make install  
 
 ### ライブラリ参照追加設定
 vi /etc/ld.so.conf
 
-以下に追加
-
-`/usr/local/ssl/lib  #←これを追加`
-
-`include ld.so.conf.d/*.conf`
+以下に追加  
+`/usr/local/ssl/lib  #←これを追加`  
+`include ld.so.conf.d/*.conf`  
 
 ### 反映コマンド
 ldconfig
@@ -116,27 +98,18 @@ ldconfig
 ### 反映確認
 ldconfig -p | grep ssl
 
-`libssl3.so (libc6,x86-64) => /lib64/libssl3.so`
-
-`libssl.so.10 (libc6,x86-64) => /lib64/libssl.so.10`
-
-`libssl.so.6 (libc6,x86-64) => /lib64/libssl.so.6`
-
-`libssl.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libssl.so.1.0.0  #<-これがあればOK`
-
-`libssl.so (libc6,x86-64) => /usr/local/ssl/lib/libssl.so`
-
-`libssl.so (libc6,x86-64) => /lib64/libssl.so`
-
-`libevent_openssl-2.0.so.5 (libc6,x86-64) => /lib64/libevent_openssl-2.0.so.5`
-
-`libcrypto.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so.1.0.0`
-
-`libcrypto.so (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so`
+`libssl3.so (libc6,x86-64) => /lib64/libssl3.so`  
+`libssl.so.10 (libc6,x86-64) => /lib64/libssl.so.10`  
+`libssl.so.6 (libc6,x86-64) => /lib64/libssl.so.6`  
+`libssl.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libssl.so.1.0.0  #<-これがあればOK`  
+`libssl.so (libc6,x86-64) => /usr/local/ssl/lib/libssl.so`  
+`libssl.so (libc6,x86-64) => /lib64/libssl.so`  
+`libevent_openssl-2.0.so.5 (libc6,x86-64) => /lib64/libevent_openssl-2.0.so.5`  
+`libcrypto.so.1.0.0 (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so.1.0.0`  
+`libcrypto.so (libc6,x86-64) => /usr/local/ssl/lib/libcrypto.so`  
 
 ### バージョン確認
-/usr/local/ssl/bin/openssl version
-
+/usr/local/ssl/bin/openssl version  
 `OpenSSL 1.0.2l  25 May 2017`
 
 # Composerをインストール
@@ -147,21 +120,13 @@ curl -sS https://getcomposer.org/installer | php
 mv composer.phar /var/www/eccube
 
 # host設定
-
-vi /etc/httpd/conf.d/vhost.conf
-
-`# Listen for virtual host requests on all IP addresses`
-
-`NameVirtualHost *:80`
-
-`<VirtualHost *:80>`
-
-`DocumentRoot /var/www/eccube/html`
-
-`ServerName eccube.local`
-
-`# Other directives here`
-
+vi /etc/httpd/conf.d/vhost.conf  
+`# Listen for virtual host requests on all IP addresses`  
+`NameVirtualHost *:80`  
+`<VirtualHost *:80>`  
+`DocumentRoot /var/www/eccube/html`  
+`ServerName eccube.local`  
+`# Other directives here`  
 `</VirtualHost>`
 
 ## mysql起動 / 自動起動設定
