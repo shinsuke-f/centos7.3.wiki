@@ -143,3 +143,6 @@ systemctl enable mysqld
 ### DB作成
 `CREATE DATABASE 'eccube';`  
 
+## 自己証明書作成
+
+
