@@ -136,7 +136,7 @@ mysql -u root -p
 password なし  
 `UPDATE mysql.user SET Password=PASSWORD('test') WHERE User='root';  `  
 `FLUSH PRIVILEGES;  `  
-`exit  ` 
+`exit  `  
 systemctl restart mysqld    
 
 ### ユーザー追加
