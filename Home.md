@@ -148,7 +148,7 @@ systemctl restart mysqld
 `grant all on *.* to 'eccube'@'localhost' identified by 'test';`
 
 ### DB作成
-`CREATE DATABASE eccube;`  
+`CREATE DATABASE eccube CHARACTER SET utf8_general_ci;`
 
 ## 自己証明書作成
 ### 作成
