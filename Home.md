@@ -136,16 +136,17 @@ systemctl enable mysqld
 ### rootパスワード設定
 mysql -u root -p  
 password なし  
-`UPDATE mysql.user SET Password=PASSWORD('test') WHERE User='root';  `  
+`UPDATE mysql.user SET Password=PASSWORD('パスワード') WHERE User='root';  `  
 `FLUSH PRIVILEGES;  `  
 `exit  `  
 systemctl restart mysqld    
 
-### ユーザー追加
-`create user 'eccube'@'%' identified by 'test';  `  
-`grant all on *.* to 'eccube'@'%' identified by 'test';`  
-`create user 'eccube'@'localhost' identified by 'test';  `  
-`grant all on *.* to 'eccube'@'localhost' identified by 'test';`
+### ユーザーおよびユーザー権限追加
+`create user 'ユーザー名'@'%' identified by 'パスワード';  `  
+`grant all on *.* to 'ユーザー名'@'%' identified by 'パスワード';`  
+`create user 'ユーザー名'@'localhost' identified by 'パスワード';  `  
+`grant all on *.* to 'ユーザー名'@'localhost' identified by 'パスワード';`
+※ユーザー名は同じ
 
 ### DB作成
 `CREATE DATABASE eccube CHARACTER SET utf8_general_ci;`
