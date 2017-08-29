@@ -13,6 +13,9 @@ https://genchan.net/it/server/1566/
 http://qiita.com/tachitechi/items/895bf9c63356ee0751b5  
 https://yoshinorin.net/2016/08/07/local-mailserver/ (vagrant用)  
 
+### ファイヤーウォール設定
+http://qiita.com/sky_y/items/b92fa6ba57d926f25370
+
 ## yumアップデート
 yum update
 
