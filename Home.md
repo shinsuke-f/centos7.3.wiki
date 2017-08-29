@@ -149,7 +149,7 @@ systemctl restart mysqld
 ※ユーザー名は同じ
 
 ### DB作成
-`CREATE DATABASE eccube CHARACTER SET utf8_general_ci;`
+`CREATE DATABASE eccube CHARACTER SET utf8;`
 
 ## 自己証明書作成
 ### 作成
