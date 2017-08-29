@@ -11,7 +11,7 @@ http://qiita.com/shadowhat/items/68fd55b532c04b13acf5
 ### メールサーバー構築手順（Postfix / Dovecot） 
 https://genchan.net/it/server/1566/  
 http://qiita.com/tachitechi/items/895bf9c63356ee0751b5  
-https://yoshinorin.net/2016/08/07/local-mailserver/    
+https://yoshinorin.net/2016/08/07/local-mailserver/ (vagrant用)  
 
 ## yumアップデート
 yum update
