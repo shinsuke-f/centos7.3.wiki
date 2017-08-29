@@ -145,7 +145,7 @@ systemctl restart mysqld
 `create user 'ユーザー名'@'%' identified by 'パスワード';  `  
 `grant all on *.* to 'ユーザー名'@'%' identified by 'パスワード';`  
 `create user 'ユーザー名'@'localhost' identified by 'パスワード';  `  
-`grant all on *.* to 'ユーザー名'@'localhost' identified by 'パスワード';`
+`grant all on *.* to 'ユーザー名'@'localhost' identified by 'パスワード';`  
 ※ユーザー名は同じ
 
 ### DB作成
