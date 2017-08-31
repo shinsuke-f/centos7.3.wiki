@@ -286,7 +286,7 @@ TCP110番ポート開放
 ## メールユーザー追加
 useradd -s /sbin/nologin centos　←　ユーザー追加  
 passwd centos　←　パスワード設定  
-echo "パスワード" | saslpasswd2 -p -u linux.centossrv.com -c centos　←　SMTP認証用ユーザー／パスワード登録
+echo "パスワード" | saslpasswd2 -p -u linux.centossrv.com -c centos　←　SMTP認証用ユーザー／パスワード登録  
 sasldblistusers2　
 
 chgrp postfix /etc/sasldb2　←　sasldb2所有グループをpostfixに変更※最初の1回のみ
