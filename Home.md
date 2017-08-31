@@ -237,9 +237,10 @@ systemctl start saslauthd #saslauthdを起動
 systemctl enable saslauthd #saslauthdを自動起動する設定  
 
 ### SMTP認証用ユーザー名、パスワードとシステムのユーザー名、パスワードを別々にする場合
-pwcheck_method: saslauthd  
-↓  
-pwcheck_method: auxprop　←　変更  
+vi /etc/sasl2/smtpd.conf  
+`pwcheck_method: saslauthd  `  
+`↓  `  
+`pwcheck_method: auxprop　←　変更  `  
 
 mkdir -p /etc/skel/Maildir/{new,cur,tmp}　←　新規ユーザー追加時に自動でMaildir形式メールボックス作成  
 chmod -R 700 /etc/skel/Maildir/　←　メールボックスパーミッション設定  
