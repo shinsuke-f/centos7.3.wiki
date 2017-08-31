@@ -249,7 +249,7 @@ vi /etc/postfix/main.cf　←　Postfix設定ファイル編集
 `local_recipient_maps =`  
 `luser_relay = unknown_user@localhost`  
 
-echo unknown_user: /dev/null >> /etc/aliases　←　unknown_user宛メールを破棄
+echo unknown_user: /dev/null >> /etc/aliases　←　unknown_user宛メールを破棄  
 newaliases　←　/etc/aliases変更反映  
 
 ### Postfix起動
@@ -258,6 +258,33 @@ systemctl enable postfix
 
 ### ポート開放
 TCP25 TCP587のポートを開放する  
+
+## Dovecotインストール
+yum -y install dovecot  
+
+### Dovecot設定
+`mail_location = maildir:~/Maildir　←　追加(メールボックス形式をMaildir形式とする)`  
+`valid_chroot_dirs = /home　←　追加※OpenSSH+Chrootを導入している場合のみ`  
+`disable_plaintext_auth = no　←　追加(プレインテキスト認証を許可)`  
+`ssl = no　←　SSL接続無効`  
+
+### Dovecot起動
+systemctl start dovecot  
+systemctl enable dovecot  
+
+### ポート開放
+TCP110番ポート開放  
+
+## メールユーザー追加
+useradd -s /sbin/nologin centos　←　ユーザー追加  
+passwd centos　←　パスワード設定  
+echo "パスワード" | saslpasswd2 -p -u linux.centossrv.com -c centos　←　SMTP認証用ユーザー／パスワード登録
+sasldblistusers2　
+
+chgrp postfix /etc/sasldb2　←　sasldb2所有グループをpostfixに変更※最初の1回のみ
+
+saslpasswd2 -d centos -u linux.centossrv.com　←　SMTP認証用ユーザー名、パスワード削除
+
 
 
 
