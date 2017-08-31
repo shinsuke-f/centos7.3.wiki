@@ -223,11 +223,15 @@ vi /etc/postfix/main.cf
 `local_recipient_maps =`  
 `luser_relay = unknown_user@localhost `  
 
+### master.cf編集
+`submission inet n       -       n       -       -       smtpd #コメントアウト外す`  
+  `-o smtpd_sasl_auth_enable=yes #コメントアウト外す`  
+  `-o smtpd_client_restrictions=permit_sasl_authenticated,reject #追加`  
+  `-o milter_macro_daemon_name=ORIGINATING`  
+
 ### SMTP-Auth設定  
 systemctl start saslauthd #saslauthdを起動  
 systemctl enable saslauthd #saslauthdを自動起動する設定   
-
-
 
 
 
