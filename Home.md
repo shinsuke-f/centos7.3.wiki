@@ -229,9 +229,39 @@ vi /etc/postfix/main.cf
   `-o smtpd_client_restrictions=permit_sasl_authenticated,reject #追加`  
   `-o milter_macro_daemon_name=ORIGINATING`  
 
-### SMTP-Auth設定  
+### SMTP認証設定 
+yum -y install cyrus-sasl　#cyrus-saslインストール  
 systemctl start saslauthd #saslauthdを起動  
-systemctl enable saslauthd #saslauthdを自動起動する設定   
+systemctl enable saslauthd #saslauthdを自動起動する設定  
+
+### SMTP認証用ユーザー名、パスワードとシステムのユーザー名、パスワードを別々にする場合
+pwcheck_method: saslauthd  
+↓  
+pwcheck_method: auxprop　←　変更  
+
+mkdir -p /etc/skel/Maildir/{new,cur,tmp}　←　新規ユーザー追加時に自動でMaildir形式メールボックス作成  
+chmod -R 700 /etc/skel/Maildir/　←　メールボックスパーミッション設定  
+
+### 存在しないユーザー宛メールの破棄
+  
+vi /etc/postfix/main.cf　←　Postfix設定ファイル編集  
+以下を最終行へ追加(存在しないユーザー宛メールをunknown_userへ配送)  
+`local_recipient_maps =`  
+`luser_relay = unknown_user@localhost`  
+
+echo unknown_user: /dev/null >> /etc/aliases　←　unknown_user宛メールを破棄
+newaliases　←　/etc/aliases変更反映  
+
+### Postfix起動
+systemctl restart postfix  
+systemctl enable postfix  
+
+### ポート開放
+TCP25 TCP587のポートを開放する  
+
+
+
+
 
 
 
