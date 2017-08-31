@@ -224,6 +224,8 @@ vi /etc/postfix/main.cf
 `luser_relay = unknown_user@localhost `  
 
 ### master.cf編集
+vi /etc/postfix/master.cf
+
 `submission inet n       -       n       -       -       smtpd #コメントアウト外す`  
   `-o smtpd_sasl_auth_enable=yes #コメントアウト外す`  
   `-o smtpd_client_restrictions=permit_sasl_authenticated,reject #追加`  
