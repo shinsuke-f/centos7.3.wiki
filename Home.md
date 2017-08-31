@@ -266,9 +266,14 @@ TCP25 TCP587のポートを開放する
 yum -y install dovecot  
 
 ### Dovecot設定
+vi /etc/dovecot/conf.d/10-mail.conf  
 `mail_location = maildir:~/Maildir　←　追加(メールボックス形式をMaildir形式とする)`  
 `valid_chroot_dirs = /home　←　追加※OpenSSH+Chrootを導入している場合のみ`  
+
+vi /etc/dovecot/conf.d/10-auth.conf  
 `disable_plaintext_auth = no　←　追加(プレインテキスト認証を許可)`  
+
+vi /etc/dovecot/conf.d/10-ssl.conf
 `ssl = no　←　SSL接続無効`  
 
 ### Dovecot起動
