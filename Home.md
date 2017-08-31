@@ -199,24 +199,29 @@ yum -y install postfix
 vi /etc/postfix/main.cf
 
 `myhostname = mail.eccube.local #追加（FQDN名を設定）`  
-`mydomain = bobo.com  #追加（自ドメイン名を設定）`  
+`mydomain = eccube.local  #追加（自ドメイン名を設定）`  
 `myorigin = $mydomain  #追加（ローカルのメール送信元メールアドレス@以降にドメイン名付与）`  
 `inet_interfaces = all  #　変更（外部からのメール受信を許可）`  
+`inet_protocols = ipv4`  
 `mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain #変更（自ドメイン宛メールを受信できるようにする）`  
+`mynetworks_style = subnet`  
+`mynetworks = 192.168.100.0/24, 127.0.0.0/8`  
+`relay_domains = $mydestination `  
 `home_mailbox = Maildir/  #追加（メールボックス形式をMaildir形式にする）`  
-`smtpd_banner = $myhostname ESMTP unknown #追加（メールサーバソフト名の隠蔽）`  
+`smtpd_banner = $myhostname ESMTP unknown #追加（メールサーバソフト名の隠蔽）`   
 
 以下を最終行へ追加  
 `#追加設定（SMTP-Auth設定）`  
 `smtpd_sasl_auth_enable = yes`  
-`smtpd_sasl_local_domain = $myhostname`  
-`smtpd_recipient_restrictions =`  
-`    permit_mynetworks`  
-`    permit_sasl_authenticated`  
-`    reject_unauth_destination`   
+`smtpd_tls_auth_only = no`  
+`broken_sasl_auth_clients = yes`  
+`smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination`  
 
 `#追加設定（受信メールサイズ制限）`  
-`message_size_limit = 10485760  #追加（受信メールサイズを10MB=10*1024*1024に制限）`  
+`message_size_limit = 10485760`  
+
+`local_recipient_maps =`  
+`luser_relay = unknown_user@localhost `  
 
 ### SMTP-Auth設定  
 systemctl start saslauthd #saslauthdを起動  
