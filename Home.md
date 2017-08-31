@@ -71,7 +71,7 @@ vi /etc/php.ini
 `mbstring.http_output = pass`  
 `mbstring.encoding_translation = On`  
 `mbstring.detect_order = auto`  
-`mbstring.substitute_charset = none` 
+`mbstring.substitute_character = none` 
 
 ## mod_ssl をインストール
 yum -y install mod_ssl
