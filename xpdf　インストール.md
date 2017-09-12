@@ -1,8 +1,8 @@
-#参考URL
+# 参考URL 
 http://www.atmarkit.co.jp/flinux/rensai/linuxtips/745textfpdf.html
 http://qiita.com/hirohiro77/items/7fe2f68781c41777e507
 
-##xpdfダウンロード
+## xpdfダウンロード
 
 ### yum install xpdf
 
