@@ -2,9 +2,9 @@
 http://www.atmarkit.co.jp/flinux/rensai/linuxtips/745textfpdf.html
 http://qiita.com/hirohiro77/items/7fe2f68781c41777e507
 
-## xpdfダウンロード
+# xpdfダウンロード
 
-### yum install xpdf
+yum install xpdf
 
 /etc/xpdfrcで以下のコメントアウトを外す
 #textEncoding UTF-8
