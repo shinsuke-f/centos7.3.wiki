@@ -1,8 +1,8 @@
 # 参考サイト
-http://gomocool.net/gomokulog/?p=671 
-http://qiita.com/smallpalace/items/47c99f6f125e91029b2f 
-http://qiita.com/nagane/items/af987cff97cbaf649db7 
-http://shusatoo.net/infra/chef/vagrant-chef-solo-php-mysql-development-environment/ 
+http://gomocool.net/gomokulog/?p=671  
+http://qiita.com/smallpalace/items/47c99f6f125e91029b2f  
+http://qiita.com/nagane/items/af987cff97cbaf649db7  
+http://shusatoo.net/infra/chef/vagrant-chef-solo-php-mysql-development-environment/  
 
 ## 1.chefdkのインストール 
 wget https://opscode-omnibus-packages.s3.amazonaws.com/el/6/x86_64/chefdk-0.7.0-1.el6.x86_64.rpm 
