@@ -7,15 +7,16 @@
 > [root@xx.xxx.xxx.xxx ec2-user]$  
 
 ## ユーザー追加
-[root@xx.xxx.xxx.xxx ec2-user]$ useradd hoge # ユーザ追加
-[root@xx.xxx.xxx.xxx ec2-user]$ usermod -G wheel hoge # sudoを使えるグループに所属させる
+> [root@xx.xxx.xxx.xxx ec2-user]$ useradd hoge # ユーザ追加  
+> [root@xx.xxx.xxx.xxx ec2-user]$ usermod -G wheel hoge # sudoを使えるグループに所属させる  
 
 ## visudoを編集
-wheelグループのユーザがsudoコマンドを入力する際のパスワード入力を省略します
-visudoと入力すると編集モードが起動します
+wheelグループのユーザがsudoコマンドを入力する際のパスワード入力を省略します  
+visudoと入力すると編集モードが起動します  
 
-[root@xx.xxx.xxx.xxx ec2-user]$ visudo
-%wheel  ALL=(ALL)       NOPASSWD: ALL　←コメントアウトを外す
+> [root@xx.xxx.xxx.xxx ec2-user]$ visudo  
+
+%wheel  ALL=(ALL)       NOPASSWD: ALL　←コメントアウトを外す  
 
 wqで保存
 
