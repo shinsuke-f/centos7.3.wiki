@@ -51,3 +51,17 @@ hogeユーザに切り替えてssh-keygenでキーペアを作ります
 
 > [root@xx.xxx.xxx.xxx ec2-user]$ su - hoge  
 > [hoge@xx.xxx.xxx.xxx ~]$ ssh-keygen -t rsa  
+
+## 確認
+> [hoge@xx.xxx.xxx.xxx ~]$ cd ~/.ssh  
+> [hoge@xx.xxx.xxx.xxx .ssh]$ ls  
+> id_rsa  id_rsa.pub  
+
+## 公開鍵の設定
+> [hoge@xx.xxx.xxx.xxx .ssh]$ cat id_rsa.pub >> authorized_keys  
+> [hoge@xx.xxx.xxx.xxx .ssh]$ chmod 600 authorized_keys  
+
+## 秘密鍵をローカルにダウンロード
+id_rsaファイルをhoge.pemとしてローカルに落とします  
+ファイル名をhoge.pemに変えてダウンロードでもダウンロードしてからhoge.pemに変えるでもOK  
+SFTPとかでec2-userで落とそうとするとパーミッションで怒られるのでec2-userのホームに移動するなりしてからダウンロードしてください  
