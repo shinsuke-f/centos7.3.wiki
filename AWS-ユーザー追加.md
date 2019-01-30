@@ -15,7 +15,7 @@ wheelグループのユーザがsudoコマンドを入力する際のパスワ�
 visudoと入力すると編集モードが起動します  
 
 > [root@xx.xxx.xxx.xxx ec2-user]$ visudo  
-`
+`aaaaaaaaaaaaaaaaaa`
 > ## Sudoers allows particular users to run various commands as  
 > ## the root user, without needing the root password.  
 > ##  
