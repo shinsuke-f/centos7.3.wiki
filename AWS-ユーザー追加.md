@@ -2,9 +2,9 @@
 
 ## ec2に接続
 
-> [ec2-user@xx.xxx.xxx.xxx ~]$ # ec2-userで接続した状態
-> [ec2-user@xx.xxx.xxx.xxx ~]$ sudo su # root ユーザに切り替え
-> [root@xx.xxx.xxx.xxx ec2-user]$
+> [ec2-user@xx.xxx.xxx.xxx ~]$ # ec2-userで接続した状態 br
+> [ec2-user@xx.xxx.xxx.xxx ~]$ sudo su # root ユーザに切り替え br
+> [root@xx.xxx.xxx.xxx ec2-user]$ br
 
 ## ユーザー追加
 [root@xx.xxx.xxx.xxx ec2-user]$ useradd hoge # ユーザ追加
