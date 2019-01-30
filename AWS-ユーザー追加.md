@@ -3,9 +3,7 @@
 ## ec2に接続
 
 > [ec2-user@xx.xxx.xxx.xxx ~]$ # ec2-userで接続した状態
-
 > [ec2-user@xx.xxx.xxx.xxx ~]$ sudo su # root ユーザに切り替え
-
 > [root@xx.xxx.xxx.xxx ec2-user]$
 
 ## ユーザー追加
