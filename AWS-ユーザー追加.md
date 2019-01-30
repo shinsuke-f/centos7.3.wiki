@@ -16,9 +16,35 @@ visudoと入力すると編集モードが起動します
 
 > [root@xx.xxx.xxx.xxx ec2-user]$ visudo  
 
-%wheel  ALL=(ALL)       NOPASSWD: ALL　←コメントアウトを外す  
+> ## Sudoers allows particular users to run various commands as  
+> ## the root user, without needing the root password.  
+> ##  
+> ## Examples are provided at the bottom of the file for collections  
+> ## of related commands, which can then be delegated out to particular  
+> ## users or groups.  
+> ##  
+> ## This file must be edited with the 'visudo' command.  
+>   
+> ~~~ 省略 ~~~  
 
-wqで保存
+/で検索モードにし、wheelを探します
+
+> ## Allows people in group wheel to run all commands  
+> # %wheel        ALL=(ALL)       ALL  
+>   
+> ## Same thing without a password  
+> # %wheel  ALL=(ALL)       NOPASSWD: ALL  
+>   
+> ## Allows members of the users group to mount and unmount the  
+> ## cdrom as root  
+> # %users  ALL=/sbin/mount /mnt/cdrom, /sbin/umount /mnt/cdrom  
+>   
+> ## Allows members of the users group to shutdown this system  
+> # %users  localhost=/sbin/shutdown -h now  
+>   
+> /wheel  
+
+# %wheel ALL=(ALL) NOPASSWD: ALLのコメントアウトを外し、escからのwq!で上書き保存します
 
 ## 追加ユーザー用キーペアを作成
 
