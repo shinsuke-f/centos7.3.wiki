@@ -10,7 +10,7 @@ SSLの申請にはCSRが必要な為、サーバー内で生成する
 > openssl genrsa -out ./ssl.key/xxxxxxx.key 2048  ←キーなし生成  
 
 ###CSR作成  
-> ./openssl req -new -key （秘密鍵ファイル名） -out （CSRファイル名）  
+> openssl req -new -key （秘密鍵ファイル名） -out （CSRファイル名）  
 > 例： openssl req -new -key newkey.pem -out newcsr.pem   
 
 情報を入力する
