@@ -5,7 +5,7 @@ https://www.geotrust.co.jp/support/ssl/csr/apache_openssl_new.html　←CSR生�
 ##CSR生成
 SSLの申請にはCSRが必要な為、サーバー内で生成する
 
-###キー作成
+###キー作成  
 `openssl genrsa -des3 -out ./ssl.key/xxxxxxx.key 2048  `  
 `openssl genrsa -out ./ssl.key/xxxxxxx.key 2048  ←キーなし生成  `  
 
