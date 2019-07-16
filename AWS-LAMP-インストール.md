@@ -1,4 +1,3 @@
-# LAMPインストール
 ## Apache PHPインストール
 ### yumのリセット
 sudo yum -y remove httpd*
