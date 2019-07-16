@@ -1,3 +1,2 @@
-# apache phpインストール
-
+# Apache PHPインストール
 ## yumのリセット
