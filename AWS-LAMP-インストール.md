@@ -1,18 +1,18 @@
-## Apache PHPインストール
-### yumのリセット
-`sudo yum -y remove httpd*  `
-`sudo yum -y remove php-*  `
-`sudo yum clean all  `
-  
-### yum自体のアップデート
+## Apache PHPインストール  
+### yumのリセット  
+sudo yum -y remove httpd*  
+sudo yum -y remove php-*  
+sudo yum clean all  
+
+### yum自体のアップデート  
 sudo yum -y update  
 
 ### epelリポジトリについて
-sudo rpm -Uvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-releas-6-8.noarch.rpm  
+sudo rpm -Uvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-releas-6-8.noarch.rpm
 
 ### remiリポジトリについて
 sudo rpm -Uvh http://rpms.famillecollet.com/enterprise/remi-release-6.rpm  
-sudo sed -i -e "s/enabled = 1/enabled = 0/g" /etc/yum.repos.d/remi.repo  
+sudo sed -i -e "s/enabled = 1/enabled = 0/g" /etc/yum.repos.d/remi.repo
 
 ### 各リポジトリのアップデート
 sudo yum -y update --enablerepo=epel,remi,remi-php56  
@@ -39,5 +39,40 @@ sudo sed -i -e "s/;mbstring.encoding_translation = Off/mbstring.encoding_transla
 sudo sed -i -e "s/;mbstring.detect_order = auto/mbstring.detect_order = auto/g" /etc/php.ini  
 sudo sed -i -e "s/;date.timezone =/date.timezone = Asia\/Tokyo/g" /etc/php.ini  
 
+### httpd起動
+sudo systemctl start httpd  
+sudo systemctl enable httpd  
+
 ## Mysqlインストール
-sudo yum list installed | grep mariadb
+### mariadbがインストールされているか確認  
+sudo yum list installed | grep mariadb  
+
+### mysqlがインストールされているか確認
+sudo yum list installed | grep mysql
+
+### mysqlがインストールできるか確認
+sudo yum info mysql
+
+読み込んだプラグイン:extras_suggestions, langpacks, priorities, update-motd  
+エラー: 表示するパッケージはありません  
+
+### mysql8.0リポジトリの追加（このリポジトリに5.7も含まれています）
+sudo yum localinstall https://dev.mysql.com/get/mysql80-community-release-el7-1.noarch.rpm -y
+
+### mysql8.0リポジトリの無効化
+sudo yum-config-manager --disable mysql80-community
+
+### mysql5.7リポジトリの有効化
+sudo yum-config-manager --enable mysql57-community
+
+### mysql5.7がインストールできるか確認
+yum info mysql-community-server
+
+### mysqlインストール
+sudo yum install mysql-community-server -y
+mysqld --version
+
+### 自動起動設定
+sudo systemctl start mysqld.service  
+sudo systemctl enable mysqld.service  
+systemctl status mysqld.service  
