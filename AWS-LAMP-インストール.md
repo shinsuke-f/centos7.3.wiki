@@ -54,15 +54,16 @@ sudo yum list installed | grep mysql
 sudo yum info mysql
 
 読み込んだプラグイン:extras_suggestions, langpacks, priorities, update-motd  
-エラー: 表示するパッケージはありません  
+↓がでたらパッケージをインストール
+> エラー: 表示するパッケージはありません  
 
-### mysql8.0リポジトリの追加（このリポジトリに5.7も含まれています）
+### mysql8.0リポジトリの追加（このリポジトリに5.7も含まれています）※パッケージがない場合のみ実行
 sudo yum localinstall https://dev.mysql.com/get/mysql80-community-release-el7-1.noarch.rpm -y
 
-### mysql8.0リポジトリの無効化
+### mysql8.0リポジトリの無効化　※パッケージがない場合のみ実行
 sudo yum-config-manager --disable mysql80-community
 
-### mysql5.7リポジトリの有効化
+### mysql5.7リポジトリの有効化　※パッケージがない場合のみ実行
 sudo yum-config-manager --enable mysql57-community
 
 ### mysql5.7がインストールできるか確認
