@@ -8,7 +8,7 @@ sudo yum clean all
 sudo yum -y update  
 
 ### epelリポジトリについて
-sudo rpm -Uvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-releas-6-8.noarch.rpm
+sudo rpm -Uvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
 
 ### remiリポジトリについて
 sudo rpm -Uvh http://rpms.famillecollet.com/enterprise/remi-release-6.rpm  
