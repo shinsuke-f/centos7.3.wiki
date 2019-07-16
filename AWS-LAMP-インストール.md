@@ -1,8 +1,8 @@
 ## Apache PHPインストール
 ### yumのリセット
-> sudo yum -y remove httpd*  
-> sudo yum -y remove php-*  
-> sudo yum clean all  
+`sudo yum -y remove httpd*  `
+`sudo yum -y remove php-*  `
+`sudo yum clean all  `
   
 ### yum自体のアップデート
 sudo yum -y update  
