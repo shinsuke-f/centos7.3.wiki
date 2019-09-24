@@ -1,4 +1,6 @@
-参考URL:https://qiita.com/tisk_jdb/items/16ae4a9ba554cd087ca0
+参考URL:
+https://qiita.com/tisk_jdb/items/16ae4a9ba554cd087ca0
+https://qiita.com/yangci/items/ef2ab9b6f0d28bad0881
 
 ## ec2に接続
 
